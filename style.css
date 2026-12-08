@@ -1,0 +1,322 @@
+:root {
+  --bg: #07090e;
+  --surface: #0e131f;
+  --surface-alt: #111827;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #fbbf24;
+  --tick-inactive: #1e293b;
+  --tick-passed: #64748b;
+  --btn-active-bg: #1e293b;
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #e2e8f0;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --accent: #d97706;
+  --tick-inactive: #e2e8f0;
+  --tick-passed: #94a3b8;
+  --btn-active-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "arial", system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.btn-outline {
+  padding: 8px 16px;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background-color: var(--surface-alt);
+}
+
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-alt);
+}
+
+.seg-btn {
+  padding: 8px 16px;
+  min-height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.seg-btn.active {
+  background-color: var(--btn-active-bg);
+  color: var(--text);
+}
+
+.clock-panel {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background-color: var(--surface);
+  padding: 40px 32px;
+}
+
+.date-line {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+}
+
+.clock-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.clock-grid.dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.clock-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.clock-grid.dual .clock-block:first-child {
+  border-right: 1px solid var(--border);
+  padding-right: 24px;
+}
+
+.clock-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.digits-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: "arial", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.unit-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.digit {
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.clock-grid.dual .digit {
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+.digit.accent {
+  color: var(--accent);
+}
+
+.unit-label {
+  margin-top: 10px;
+  font-family: "arial", sans-serif;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.colon {
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  margin: 0 12px;
+  color: var(--accent);
+  transition: opacity 0.15s ease;
+}
+
+.clock-grid.dual .colon {
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  margin: 0 8px;
+}
+
+.colon.dimmed {
+  opacity: 0.3;
+}
+
+.period {
+  margin-left: 16px;
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  font-weight: 600;
+  align-self: flex-start;
+  padding-top: 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.scale-wrap {
+  max-width: 760px;
+  margin: 40px auto 0;
+}
+
+.scale-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: "arial", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.seconds-scale {
+  display: grid;
+  grid-template-columns: repeat(60, minmax(0, 1fr));
+  gap: 3px;
+  align-items: end;
+  height: 20px;
+}
+
+.tick {
+  width: 100%;
+  height: 8px;
+  border-radius: 1px;
+  background-color: var(--tick-inactive);
+}
+
+.tick.five {
+  height: 12px;
+}
+
+.tick.major {
+  height: 16px;
+}
+
+.tick.passed {
+  background-color: var(--tick-passed);
+}
+
+.tick.current {
+  height: 20px;
+  background-color: var(--accent);
+}
+
+.reference-bar {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ref-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ref-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ref-value {
+  font-family: "arial", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+@media (max-width: 820px) {
+  .clock-grid.dual {
+    grid-template-columns: 1fr;
+  }
+
+  .clock-grid.dual .clock-block:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding-right: 0;
+    padding-bottom: 24px;
+  }
+
+  .reference-bar {
+    grid-template-columns: 1fr;
+  }
+}

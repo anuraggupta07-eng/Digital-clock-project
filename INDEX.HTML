@@ -1,0 +1,104 @@
+<!doctype HTML>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meridian Digital Clock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand">Meridian Clock</span>
+        <button id="theme-toggle" class="btn-outline" type="button">
+          Light Mode
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="controls" aria-label="Clock Controls">
+        <div class="segmented" role="group" aria-label="Time format">
+          <button class="seg-btn active" type="button" data-mode="12h">12-Hour</button>
+          <button class="seg-btn" type="button" data-mode="24h">24-Hour</button>
+          <button class="seg-btn" type="button" data-mode="dual">Both 12h &amp; 24h</button>
+        </div>
+      </section>
+
+      <section class="clock-panel" aria-label="Current Digital Time">
+        <p id="date-line" class="date-line"></p>
+
+        <div id="clock-grid" class="clock-grid">
+          <div id="primary-clock" class="clock-block">
+            <span id="primary-label" class="clock-label">12-Hour Clock</span>
+            <div class="digits-row">
+              <div class="unit-col">
+                <span id="primary-hours" class="digit">00</span>
+                <span class="unit-label">Hours</span>
+              </div>
+              <span class="colon" aria-hidden="true">:</span>
+              <div class="unit-col">
+                <span id="primary-minutes" class="digit">00</span>
+                <span class="unit-label">Minutes</span>
+              </div>
+              <span class="colon" aria-hidden="true">:</span>
+              <div class="unit-col">
+                <span id="primary-seconds" class="digit accent">00</span>
+                <span class="unit-label">Seconds</span>
+              </div>
+              <span id="primary-period" class="period">AM</span>
+            </div>
+          </div>
+
+          <div id="secondary-clock" class="clock-block hidden">
+            <span class="clock-label">24-Hour Clock</span>
+            <div class="digits-row">
+              <div class="unit-col">
+                <span id="secondary-hours" class="digit">00</span>
+                <span class="unit-label">Hours</span>
+              </div>
+              <span class="colon" aria-hidden="true">:</span>
+              <div class="unit-col">
+                <span id="secondary-minutes" class="digit">00</span>
+                <span class="unit-label">Minutes</span>
+              </div>
+              <span class="colon" aria-hidden="true">:</span>
+              <div class="unit-col">
+                <span id="secondary-seconds" class="digit accent">00</span>
+                <span class="unit-label">Seconds</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scale-wrap">
+          <div class="scale-header">
+            <span>00s</span>
+            <span id="second-counter">Second 00 of 59</span>
+            <span>59s</span>
+          </div>
+          <div id="seconds-scale" class="seconds-scale" aria-hidden="true"></div>
+        </div>
+
+        <div class="reference-bar">
+          <div class="ref-item">
+            <span class="ref-label">12-Hour Format</span>
+            <span id="ref-12h" class="ref-value">12:00:00 AM</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-label">24-Hour Format</span>
+            <span id="ref-24h" class="ref-value">00:00:00</span>
+          </div>
+        </div>
+      </section>
+      <footer>@anurag</footer>
+    </main>
+  </body>
+</html>
